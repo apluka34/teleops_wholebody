@@ -1,0 +1,475 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="motion2_29dof">
+  <compiler angle="radian" meshdir="meshes_reduce/" />
+  <option timestep="0.0002" />
+  <asset>
+    <mesh name="pelvis_link" file="pelvis_link.STL" />
+
+    <mesh name="left_hip_pitch_link" file="left_hip_pitch_link.STL" />
+    <mesh name="left_hip_roll_link" file="left_hip_roll_link.STL" />
+    <mesh name="left_hip_yaw_link" file="left_hip_yaw_link.STL" />
+    <mesh name="left_knee_link" file="left_knee_link.STL" />
+    <mesh name="left_ankle_pitch_link" file="left_ankle_pitch_link.STL" />
+    <mesh name="left_ankle_roll_link" file="left_ankle_roll_link.STL" />
+
+    <mesh name="right_hip_pitch_link" file="right_hip_pitch_link.STL" />
+    <mesh name="right_hip_roll_link" file="right_hip_roll_link.STL" />
+    <mesh name="right_hip_yaw_link" file="right_hip_yaw_link.STL" />
+    <mesh name="right_knee_link" file="right_knee_link.STL" />
+    <mesh name="right_ankle_pitch_link" file="right_ankle_pitch_link.STL" />
+    <mesh name="right_ankle_roll_link" file="right_ankle_roll_link.STL" />
+
+    <mesh name="torso_link" file="torso_link.STL" />
+    <mesh name="left_shoulder_pitch_link" file="left_shoulder_pitch_link.STL" />
+    <mesh name="left_shoulder_roll_link" file="left_shoulder_roll_link.STL" />
+    <mesh name="left_shoulder_yaw_link" file="left_shoulder_yaw_link.STL" />
+    <mesh name="left_elbow_link" file="left_elbow_link.STL" />
+    <mesh name="left_wrist_yaw_link" file="left_wrist_yaw_link.STL"/>
+    <mesh name="left_wrist_pitch_link" file="left_wrist_pitch_link.STL"/>
+    <mesh name="left_wrist_roll_link" file="left_wrist_roll_link.STL"/>
+    <mesh name="left_hand_link" file="left_hand_link.STL" />
+
+    <mesh name="right_shoulder_pitch_link" file="right_shoulder_pitch_link.STL" />
+    <mesh name="right_shoulder_roll_link" file="right_shoulder_roll_link.STL" />
+    <mesh name="right_shoulder_yaw_link" file="right_shoulder_yaw_link.STL" />
+    <mesh name="right_elbow_link" file="right_elbow_link.STL" />
+    <mesh name="right_wrist_yaw_link" file="right_wrist_yaw_link.STL"/>
+    <mesh name="right_wrist_pitch_link" file="right_wrist_pitch_link.STL"/>
+    <mesh name="right_wrist_roll_link" file="right_wrist_roll_link.STL"/>
+    <mesh name="right_hand_link" file="right_hand_link.STL" />
+    <mesh name="head_yaw_link" file="head_yaw_link.STL" />
+    <mesh name="head_pitch_link" file="head_pitch_link.STL" />
+  </asset>
+
+  <default>
+    <default class="RS04_motor">
+      <joint damping="0.05" armature="0.04" frictionloss="1.8" solimplimit="0.95 0.99 0.001" solreflimit="0.002 1"  limited="true" />
+    </default>
+    <default class="RS03_motor">
+      <joint damping="0.05" armature="0.02"  frictionloss="0.9" solimplimit="0.95 0.99 0.001" solreflimit="0.002 1"  limited="true" />
+    </default>
+    <default class="RS06_motor">
+      <joint damping="0.05" armature="0.012" frictionloss="0.5" solimplimit="0.95 0.99 0.001" solreflimit="0.002 1"  limited="true" />
+    </default>
+    <default class="RS00_motor">
+      <joint damping="0.05" armature="0.001" frictionloss="0.15" solimplimit="0.95 0.99 0.001" solreflimit="0.002 1"  limited="true" />
+    </default>
+    <default class="RS05_motor">
+      <joint damping="0.05" armature="0.0007" frictionloss="0.08" solimplimit="0.95 0.99 0.001" solreflimit="0.002 1"  limited="true" />
+    </default>
+    <default class="passive_joint">
+      <joint damping="0.01" armature="0.0" frictionloss="0.0" solimplimit="0.95 0.99 0.001" solreflimit="0.002 1"  limited="true" />
+    </default>
+  </default>
+
+  <worldbody>
+    <body name="pelvis_link" pos="0 0 1">
+      <inertial pos="-6.109e-05 -0.00080717 -0.129621" quat="0.999887 0.00719552 -0.000971688 -0.0131776" mass="5.24366" diaginertia="0.0277842 0.0263295 0.0132607"/>
+      <joint name="floating_base_joint" type="free" limited="false" actuatorfrclimited="false" />
+      <geom type="mesh" contype="1" conaffinity="1" group="1" density="0" rgba="0.752941 0.752941 0.752941 1" mesh="pelvis_link" />
+      <geom type="mesh" rgba="0.752941 0.752941 0.752941 1" mesh="pelvis_link"/>
+      <site name="imu" size="0.01" pos="-0.0595 0.0 -0.04816" />
+
+      <body name="left_hip_pitch_link" pos="0 0.073 -0.174">
+        <inertial pos="0.00283413 0.0708095 -0.0444093" quat="0.394785 0.91632 0.0516971 -0.0427681" mass="2.25586" diaginertia="0.00633846 0.00473588 0.00345774"/>
+        <joint name="left_hip_pitch_joint" pos="0 0 0" axis="0 1 0" range="-2.9105 2.67456" class="RS04_motor" />
+        <geom type="mesh" contype="1" conaffinity="1" group="1" density="0" rgba="0.75294 0.75294 0.75294 1" mesh="left_hip_pitch_link" />
+        <geom type="mesh" rgba="0.75294 0.75294 0.75294 1" mesh="left_hip_pitch_link" />
+
+        <body name="left_hip_roll_link" pos="0.0058847 0.078 -0.049652" quat="0.998261 0 -0.0589508 0">
+          <inertial pos="0.0254408 -4.84e-05 -0.0926224" quat="0.991148 -0.000225168 -0.132759 6.20957e-05" mass="1.81893" diaginertia="0.00595172 0.00564994 0.0026731"/>
+          <joint name="left_hip_roll_joint" pos="0 0 0" axis="1 0 0" range="-0.523599 2.96706" class="RS04_motor" />
+          <geom type="mesh" contype="1" conaffinity="1" group="1" density="0" rgba="0.752941 0.752941 0.752941 1" mesh="left_hip_roll_link" />
+          
+
+          <body name="left_hip_yaw_link" pos="0.02 0 -0.1395">
+            <inertial pos="-0.0499351 -0.00220863 -0.173502" quat="0.730682 -0.118721 -0.139803 0.65762" mass="2.57055" diaginertia="0.0214763 0.0198738 0.00433999"/>
+            <joint name="left_hip_yaw_joint" pos="0 0 0" axis="0 0 1" range="-2.44346 2.44346" class="RS03_motor" />
+            <geom type="mesh" contype="1" conaffinity="1" group="1" density="0" rgba="0.752941 0.752941 0.752941 1" mesh="left_hip_yaw_link" />
+            <geom type="mesh" rgba="0.75294 0.75294 0.75294 1" mesh="left_hip_yaw_link"/>
+
+            <body name="left_knee_link" pos="-0.068 0 -0.2155" quat="0.998261 0 0.0589499 0">
+              <inertial pos="0.0272455 0.00270399 -0.150462" quat="0.967565 0.0229994 0.00124449 -0.251569" mass="3.04423" diaginertia="0.0323619 0.0319463 0.00502165"/>
+              <joint name="left_knee_joint" pos="0 0 0" axis="0 1 0" range="0.0 2.87979" class="RS04_motor" />
+              <geom type="mesh" contype="1" conaffinity="1" group="1" density="0" rgba="0.752941 0.752941 0.752941 0.1" mesh="left_knee_link" />
+
+
+              <body name="left_ankle_pitch_link" pos="0 0 -0.375">
+                <inertial pos="-0.00012257 0 0.00049044" quat="0.502752 0.497233 0.497233 0.502752" mass="0.130934" diaginertia="3.258e-05 3.21029e-05 8.54713e-06"/>
+                <joint name="left_ankle_pitch_joint" pos="0 0 0" axis="0 1 0" range="-0.872665 0.523599" class="passive_joint" />
+                <geom type="mesh" contype="1" conaffinity="1" group="1" density="0" rgba="0.752941 0.752941 0.752941 1" mesh="left_ankle_pitch_link" />
+                
+                <body name="left_ankle_roll_link">
+                  <inertial pos="0.0275684 -1.55e-06 -0.0353941" quat="-3.21173e-06 0.668477 -9.38244e-06 0.743733" mass="0.59346" diaginertia="0.00268348 0.00256077 0.000502557"/>
+                  <joint name="left_ankle_roll_joint" pos="0 0 0" axis="1 0 0" range="-0.261799 0.261799" class="passive_joint"/>
+                  <geom type="mesh" contype="1" conaffinity="1" group="1" density="0" rgba="0.752941 0.752941 0.752941 1" mesh="left_ankle_roll_link" />
+                  
+                  <site name="ee_tip_site2" pos="0 0 -0.04" size="0.01" rgba="1 0 0 1" />
+                  <geom size="0.005" pos="-0.08 0.05 -0.055" rgba="0.2 0.2 0.2 1" />
+                  <geom size="0.005" pos="-0.08 -0.05 -0.055" rgba="0.2 0.2 0.2 1" />
+                  <geom size="0.005" pos="0.16 0.05 -0.055" rgba="0.2 0.2 0.2 1" />
+                  <geom size="0.005" pos="0.16 -0.05 -0.055" rgba="0.2 0.2 0.2 1" />
+                  <site name="imu_left_ankle" size="0.01" pos="0.1 0 -0.02" rgba="0 1 0 1"/>
+
+                  <body name="left_toe_link" pos="0.1 0 -0.02"/>
+
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>right_knee_joint
+      <body name="right_hip_pitch_link" pos="0 -0.073 -0.174">
+        <inertial pos="0.00282934 -0.0707954 -0.0444155" quat="0.916275 0.393267 0.0480994 -0.058893" mass="2.25525" diaginertia="0.00633835 0.00477804 0.00341122"/>
+        <joint name="right_hip_pitch_joint" pos="0 0 0" axis="0 1 0" range="-2.67419 2.91086" class="RS04_motor" />
+        <geom type="mesh" contype="1" conaffinity="1" group="1" density="0" rgba="0.752941 0.752941 0.752941 1" mesh="right_hip_pitch_link" />
+        <geom type="mesh" rgba="0.752941 0.752941 0.752941 1" mesh="right_hip_pitch_link" />
+
+        <body name="right_hip_roll_link" pos="0.0058847 -0.078 -0.049652" quat="0.998261 0 -0.0589508 0">
+          <inertial pos="0.0254475 -2.523e-05 -0.0926319" quat="0.991144 -2.0305e-05 -0.132792 -0.000418317" mass="1.81791" diaginertia="0.00594976 0.00564948 0.00267107"/>
+          <joint name="right_hip_roll_joint" pos="0 0 0" axis="1 0 0" range="-2.96706 0.523599" class="RS04_motor" />
+          <geom type="mesh" contype="1" conaffinity="1" group="1" density="0" rgba="0.752941 0.752941 0.752941 1" mesh="right_hip_roll_link" />
+          
+          <body name="right_hip_yaw_link" pos="0.02 0 -0.1395">
+            <inertial pos="-0.0499545 0.00221224 -0.173501" quat="0.657572 -0.140326 -0.119058 0.73057" mass="2.57284" diaginertia="0.0215034 0.0198753 0.00437042"/>
+            <joint name="right_hip_yaw_joint" pos="0 0 0" axis="0 0 1" range="-2.44346 2.44346" class="RS03_motor" />
+            <geom type="mesh" contype="1" conaffinity="1" group="1" density="0" rgba="0.752941 0.752941 0.752941 1" mesh="right_hip_yaw_link" />
+            <geom type="mesh" rgba="0.752941 0.752941 0.752941 1" mesh="right_hip_yaw_link" />
+
+           <body name="right_knee_link" pos="-0.068 0 -0.2155" quat="0.998261 0 0.0589508 0">
+              <inertial pos="0.0272455 -0.00270293 -0.150462" quat="0.96756 -0.0229979 0.00124379 0.25159" mass="3.04423" diaginertia="0.0323619 0.0319465 0.00502149"/>
+              <joint name="right_knee_joint" pos="0 0 0" axis="0 1 0" range="0.0 2.87979" class="RS04_motor" />
+              <geom type="mesh" contype="1" conaffinity="1" group="1" density="0" rgba="0.752941 0.752941 0.752941 0.1" mesh="right_knee_link" />
+
+              <body name="right_ankle_pitch_link" pos="0 0 -0.375">
+                <inertial pos="-0.00012257 0 0.00049044" quat="0.502752 0.497233 0.497233 0.502752" mass="0.130934" diaginertia="3.258e-05 3.21029e-05 8.54713e-06"/>
+                <joint name="right_ankle_pitch_joint" pos="0 0 0" axis="0 1 0" range="-0.872665 0.523599" class="passive_joint"/>
+                <geom type="mesh" contype="1" conaffinity="1" group="1" density="0" rgba="0.752941 0.752941 0.752941 1" mesh="right_ankle_pitch_link" />
+                
+
+                <body name="right_ankle_roll_link">
+                  <inertial pos="0.0275684 -1.55e-06 -0.0353941" quat="-3.21173e-06 0.668477 -9.38244e-06 0.743733" mass="0.59346" diaginertia="0.00268348 0.00256077 0.000502557"/>
+                  <joint name="right_ankle_roll_joint" pos="0 0 0" axis="1 0 0" range="-0.261799 0.261799" class="passive_joint"/>
+                  <geom type="mesh" contype="1" conaffinity="1" group="1" density="0" rgba="0.752941 0.752941 0.752941 1" mesh="right_ankle_roll_link" />
+                  
+                  <site name="ee_tip_site" pos="0 0 -0.04" size="0.01" rgba="1 0 0 1" />
+                  <geom size="0.005" pos="-0.08 0.05 -0.055" rgba="0.2 0.2 0.2 1" />
+                  <geom size="0.005" pos="-0.08 -0.05 -0.055" rgba="0.2 0.2 0.2 1" />
+                  <geom size="0.005" pos="0.16 0.05 -0.055" rgba="0.2 0.2 0.2 1" />
+                  <geom size="0.005" pos="0.16 -0.05 -0.055" rgba="0.2 0.2 0.2 1" />
+                  <site name="imu_right_ankle" size="0.01" pos="0.1 0 -0.02" rgba="0 1 1 1"/>
+                  <body name="right_toe_link" pos="0.1 0 -0.02"/>
+
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+     <body name="torso_link" pos="0 0 0">
+        <inertial pos="-0.0161736 -0.00048707 0.176307" quat="0.999807 -0.00510346 -0.0189867 0.00053122" mass="9.65626" diaginertia="0.137231 0.106708 0.0708968"/>
+        <joint name="waist_joint" pos="0 0 0" axis="0 0 1" range="-2.44346 2.44346" class="RS03_motor" />
+        <geom type="mesh" contype="1" conaffinity="1" group="1" density="0" rgba="0.752941 0.752941 0.752941 1" mesh="torso_link" />
+
+        <body name="camera_body" pos="0.13 0 0.47" euler="0 -0.698 -1.5708">
+          <camera
+            name="d435i_optical_cam"
+            mode="fixed"
+          />
+        </body>
+        <body name="left_shoulder_pitch_link" pos="0 0.11551 0.28076" quat="0.996195 0.0871543 0 0">
+          <inertial pos="-0.00053637 0.0613329 0.00138207" quat="0.617458 0.786509 -0.0110235 -0.00522768" mass="0.915344" diaginertia="0.00124887 0.000947684 0.000812112"/>
+          <joint name="left_shoulder_pitch_joint" pos="0 0 0" axis="0 1 0" range="-2.44 1.0" class="RS06_motor" />
+          <geom type="mesh" contype="1" conaffinity="1" group="1" density="0" rgba="0.752941 0.752941 0.752941 1" mesh="left_shoulder_pitch_link" />
+
+          <body name="left_shoulder_roll_link" pos="0 0.065431 0">
+            <inertial pos="0.00450175 -0.00018208 -0.0781888" quat="0.9745 0.0107899 -0.220759 -0.0387268" mass="1.01896" diaginertia="0.00195219 0.0018401 0.00111481"/>
+            <joint name="left_shoulder_roll_joint" pos="0 0 0" axis="1 0 0" range="0.0 3.35" class="RS06_motor" />
+            <geom type="mesh" contype="1" conaffinity="1" group="1" density="0" rgba="0.752941 0.752941 0.752941 1" mesh="left_shoulder_roll_link" />
+
+            <body name="left_shoulder_yaw_link" pos="0 0 -0.1065">
+              <inertial pos="-0.00178173 0.00384192 -0.1057" quat="0.721371 0.00594874 0.0228744 0.692146" mass="1.16939" diaginertia="0.0036008 0.00327518 0.00123999"/>
+              <joint name="left_shoulder_yaw_joint" pos="0 0 0" axis="0 0 1" range="-2.44 2.44" class="RS06_motor" />
+              <geom type="mesh" contype="1" conaffinity="1" group="1" density="0" rgba="0.752941 0.752941 0.752941 1" mesh="left_shoulder_yaw_link" />
+
+              <body name="left_elbow_link" pos="0 0 -0.13">
+                <inertial pos="0 0.0116492 -0.0676125" quat="0.694369 0.132191 -0.132395 0.694873" mass="0.643326" diaginertia="0.00150016 0.00146487 0.000457981"/>
+                <joint name="left_elbow_joint" pos="0 0 0" axis="0 1 0" range="-1.55 0.0  " class="RS06_motor" />
+                <geom type="mesh" contype="1" conaffinity="1" group="1" density="0" rgba="0.752941 0.752941 0.752941 1" mesh="left_elbow_link" />
+
+                 <body name="left_wrist_yaw_link" pos="0 0 -0.113">
+                  <inertial pos="-1.098e-05 0.00198592 -0.0470871" quat="0.9999 -0.0139775 0.00167266 0.00143486" mass="0.474107" diaginertia="0.000384111 0.000371527 0.000311772"/>
+                  <joint name="left_wrist_yaw_joint" pos="0 0 0" axis="0 0 1" range="-2.44346	2.44346" class="RS00_motor"/>
+                  <geom type="mesh" contype="1" conaffinity="1" group="1" density="0" rgba="0.752941 0.752941 0.752941 1" mesh="left_wrist_yaw_link"/>
+
+                  <body name="left_wrist_pitch_link" pos="0 0 -0.053">
+                    <inertial pos="0.00016536 -0.0005731 -0.0573737" quat="0.999284 -0.03761 0.000545836 0.00420198" mass="0.619142" diaginertia="0.000888008 0.000784359 0.000507153"/>
+                    <joint name="left_wrist_pitch_joint" pos="0 0 0" axis="0 -1 0" range="-1.65806 1.65806" class="RS00_motor"/>
+                    <geom type="mesh" contype="1" conaffinity="1" group="1" density="0" rgba="0.752941 0.752941 0.752941 1" mesh="left_wrist_pitch_link"/>
+
+                    <body name="left_wrist_roll_link" pos="0 0 -0.07">
+                      <inertial pos="0.00205704 -0.00169416 -0.082745" quat="0.713245 -0.0182223 0.0032423 0.70067" mass="0.588609" diaginertia="0.00246574 0.00218578 0.000488133"/>
+                      <joint name="left_wrist_roll_joint" pos="0 0 0" axis="1 0 0" range="-1.91986 1.91986" class="RS00_motor"/>
+                      <geom type="mesh" rgba="0.752941 0.752941 0.752941 1" mesh="left_wrist_roll_link"/>
+                      <!-- <geom pos="0 -0.000274322 -0.0673091" quat="1 0 0 0" type="mesh" rgba="0.752941 0.752941 0.752941 1" mesh="left_hand_link"/> -->
+                    </body>
+                    <!-- <body name = "left_payload">
+                          <geom type="sphere" pos="0.0 0.0 -0.1" size="0.04" density="0" contype="1" conaffinity="1" group="1" rgba="1 0 0 1"/>
+                    </body> -->
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+
+        <body name="right_shoulder_pitch_link" pos="0 -0.11551 0.28076" quat="0.996195 -0.0871543 0 0">
+          <inertial pos="-0.00053654 -0.0613341 0.00138052" quat="0.78656 0.617393 0.00522639 0.0110245" mass="0.915356" diaginertia="0.0012489 0.000947705 0.000812131"/>
+          <joint name="right_shoulder_pitch_joint" pos="0 0 0" axis="0 1 0" range="-2.44 1.0" class="RS06_motor" />
+          <geom type="mesh" contype="1" conaffinity="1" group="1" density="0" rgba="0.752941 0.752941 0.752941 1" mesh="right_shoulder_pitch_link" />
+
+          <body name="right_shoulder_roll_link" pos="0 -0.065431 0">
+            <inertial pos="0.00449362 0.00016951 -0.0782166" quat="0.974547 -0.0107012 -0.221067 0.035691" mass="1.01864" diaginertia="0.0019493 0.00183778 0.00111427"/>
+            <joint name="right_shoulder_roll_joint" pos="0 0 0" axis="1 0 0" range="-3.35 0.0" class="RS06_motor" />
+            <geom type="mesh" contype="1" conaffinity="1" group="1" density="0" rgba="0.752941 0.752941 0.752941 1" mesh="right_shoulder_roll_link" />
+
+            <body name="right_shoulder_yaw_link" pos="0 0 -0.1065">
+              <inertial pos="-0.00178169 -0.00384107 -0.105701" quat="0.692155 0.022878 0.00594723 0.721361" mass="1.16946" diaginertia="0.00360092 0.00327531 0.00124"/>
+              <joint name="right_shoulder_yaw_joint" pos="0 0 0" axis="0 0 1" range="-2.44 2.44" class="RS06_motor" />
+              <geom type="mesh" contype="1" conaffinity="1" group="1" density="0" rgba="0.752941 0.752941 0.752941 1" mesh="right_shoulder_yaw_link" />
+
+              <body name="right_elbow_link" pos="0 0 -0.13">
+                <inertial pos="-5.12e-06 -0.011632 -0.0676089" quat="0.691963 -0.132296 0.133191 0.697098" mass="0.643371" diaginertia="0.00150112 0.00146539 0.000457681"/>
+                <joint name="right_elbow_joint" pos="0 0 0" axis="0 1 0" range="-1.55 0.0 " class="RS06_motor" />
+                <geom type="mesh" contype="1" conaffinity="1" group="1" density="0" rgba="0.752941 0.752941 0.752941 1" mesh="right_elbow_link" />
+                
+                <body name="right_wrist_yaw_link" pos="0 0 -0.113">
+                  <inertial pos="-1.114e-05 -0.00171462 -0.0469926" quat="0.999991 0.00312938 0.000562592 -0.00263174" mass="0.469404" diaginertia="0.00037977 0.000370182 0.000307897"/>
+                  <joint name="right_wrist_yaw_joint" pos="0 0 0" axis="0 0 1" range="-2.44346 2.44346" class="RS00_motor"/>
+                  <geom type="mesh" contype="1" conaffinity="1" group="1" density="0" rgba="0.752941 0.752941 0.752941 1" mesh="right_wrist_yaw_link"/>
+
+                  <body name="right_wrist_pitch_link" pos="0 0 -0.053">
+                    <inertial pos="0.0001702 0.00059794 -0.0573927" quat="0.999287 0.0373376 0.000265859 -0.00560173" mass="0.619178" diaginertia="0.000888363 0.00078435 0.000507277"/>
+                    <joint name="right_wrist_pitch_joint" pos="0 0 0" axis="0 1 0" range="-1.65806 1.65806" class="RS00_motor"/>
+                    <geom type="mesh" contype="1" conaffinity="1" group="1" density="0" rgba="0.752941 0.752941 0.752941 1" mesh="right_wrist_pitch_link"/>
+
+                    <body name="right_wrist_roll_link" pos="0 0 -0.07">
+                      <inertial pos="0.00205693 0.00169406 -0.082745" quat="0.70067 0.00324247 -0.0182205 0.713245" mass="0.588609" diaginertia="0.00246574 0.00218578 0.000488134"/>
+                      <joint name="right_wrist_roll_joint" pos="0 0 0" axis="1 0 0" range="-1.91986 1.91986" class="RS00_motor"/>
+                      <geom type="mesh" contype="1" conaffinity="1" group="1" density="0" rgba="0.752941 0.752941 0.752941 1" mesh="right_wrist_roll_link"/>
+                      <!-- <geom pos="0 0 -0.061309" quat="1 0 0 0" type="mesh" rgba="0.752941 0.752941 0.752941 1" mesh="right_hand_link"/> -->
+                    </body>
+                    <!-- <body name = "right_payload">
+                        <geom type="sphere" pos="0.0 0.0 -0.1" size="0.04" density="0" contype="1" conaffinity="1" group="1" rgba="1 0 0 1"/>
+                    </body> -->
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+
+        <body name="head_yaw_link" pos="0 -0.00019643 0.36341">
+        <inertial pos="-0.00109423 0.00090798 0.0515118" quat="0.791398 0.0147785 0.00402958 0.61111" mass="0.476381" diaginertia="0.000434335 0.000428659 7.34759e-05"/>
+        <!-- <joint name="head_yaw_joint" pos="0 0 0" axis="0 0 1" range="-2.79253 2.79253" class="RS05_motor"/> -->
+        <geom type="mesh" rgba="0.75294 0.75294 0.75294 1" mesh="head_yaw_link"/>
+      
+        <body name="head_pitch_link" pos="0 0 0.077">
+          <inertial pos="0.0251255 0.00163177 0.0398299" quat="0.563913 0.399516 0.479125 0.541136" mass="0.757586" diaginertia="0.00333847 0.00289182 0.00273984"/>
+          <!-- <joint name="head_pitch_joint" pos="0 0 0" axis="0 1 0" range="-0.349066 0.698132" class="RS05_motor"/> -->
+          <geom type="mesh" rgba="0.75294 0.75294 0.75294 1" mesh="head_pitch_link"/>
+        </body>
+      </body>
+      </body>
+    </body>
+
+  </worldbody>
+
+  <actuator>
+    <motor name="left_hip_pitch" joint="left_hip_pitch_joint" ctrlrange="-120 120" />
+    <motor name="left_hip_roll" joint="left_hip_roll_joint" ctrlrange="-120 120" />
+    <motor name="left_hip_yaw" joint="left_hip_yaw_joint" ctrlrange="-60 60" />
+    <motor name="left_knee" joint="left_knee_joint" ctrlrange="-120 120" />
+    <motor name="left_ankle_pitch_joint" joint="left_ankle_pitch_joint" ctrlrange="-34 34" />
+    <motor name="left_ankle_roll_joint" joint="left_ankle_roll_joint" ctrlrange="-34 34" />
+
+    <motor name="right_hip_pitch" joint="right_hip_pitch_joint" ctrlrange="-120 120" />
+    <motor name="right_hip_roll" joint="right_hip_roll_joint" ctrlrange="-120 120" />
+    <motor name="right_hip_yaw" joint="right_hip_yaw_joint" ctrlrange="-60 60" />
+    <motor name="right_knee" joint="right_knee_joint" ctrlrange="-120 120" />
+    <motor name="right_ankle_pitch_joint" joint="right_ankle_pitch_joint" ctrlrange="-34 34" />
+    <motor name="right_ankle_roll_joint" joint="right_ankle_roll_joint" ctrlrange="-34 34" />
+
+    <motor name="waist" joint="waist_joint" ctrlrange="-60 60" />
+
+    <motor name="left_shoulder_pitch" joint="left_shoulder_pitch_joint" ctrlrange="-36 36" />
+    <motor name="left_shoulder_roll" joint="left_shoulder_roll_joint" ctrlrange="-36 36" />
+    <motor name="left_shoulder_yaw" joint="left_shoulder_yaw_joint" ctrlrange="-36 36" />
+    <motor name="left_elbow" joint="left_elbow_joint" ctrlrange="-36 36" />
+    <motor name="left_wrist_yaw" joint="left_wrist_yaw_joint" ctrlrange="-14 14" />
+    <motor name="left_wrist_pitch" joint="left_wrist_pitch_joint" ctrlrange="-14 14" />
+    <motor name="left_wrist_roll" joint="left_wrist_roll_joint" ctrlrange="-14 14" />
+
+    <motor name="right_shoulder_pitch" joint="right_shoulder_pitch_joint" ctrlrange="-36 36" />
+    <motor name="right_shoulder_roll" joint="right_shoulder_roll_joint" ctrlrange="-36 36" />
+    <motor name="right_shoulder_yaw" joint="right_shoulder_yaw_joint" ctrlrange="-36 36" />
+    <motor name="right_elbow" joint="right_elbow_joint" ctrlrange="-36 36" />
+    <motor name="right_wrist_yaw" joint="right_wrist_yaw_joint" ctrlrange="-14 14" />
+    <motor name="right_wrist_pitch" joint="right_wrist_pitch_joint" ctrlrange="-14 14" />
+    <motor name="right_wrist_roll" joint="right_wrist_roll_joint" ctrlrange="-14 14" />
+
+    <!-- <motor name="head_yaw_link" joint="head_yaw_joint" ctrlrange="-5.5 5.5" />
+    <motor name="head_pitch_link" joint="head_pitch_joint" ctrlrange="-5.5 5.5" /> -->
+
+  </actuator>
+
+  <sensor>
+    <jointpos name="left_hip_pitch_pos" joint="left_hip_pitch_joint" />
+    <jointpos name="left_hip_roll_pos" joint="left_hip_roll_joint" />
+    <jointpos name="left_hip_yaw_pos" joint="left_hip_yaw_joint" />
+    <jointpos name="left_knee_pos" joint="left_knee_joint" />
+    <jointpos name="left_ankle_pitch_pos" joint="left_ankle_pitch_joint" />
+    <jointpos name="left_ankle_roll_pos" joint="left_ankle_roll_joint" />
+    <jointpos name="right_hip_pitch_pos" joint="right_hip_pitch_joint" />
+    <jointpos name="right_hip_roll_pos" joint="right_hip_roll_joint" />
+    <jointpos name="right_hip_yaw_pos" joint="right_hip_yaw_joint" />
+    <jointpos name="right_knee_pos" joint="right_knee_joint" />
+    <jointpos name="right_ankle_pitch_pos" joint="right_ankle_pitch_joint" />
+    <jointpos name="right_ankle_roll_pos" joint="right_ankle_roll_joint" />
+    <jointpos name="waist_pos" joint="waist_joint" />
+    <jointpos name="left_shoulder_pitch_pos" joint="left_shoulder_pitch_joint" />
+    <jointpos name="left_shoulder_roll_pos" joint="left_shoulder_roll_joint" />
+    <jointpos name="left_shoulder_yaw_pos" joint="left_shoulder_yaw_joint" />
+    <jointpos name="left_elbow_pos" joint="left_elbow_joint" />
+    <jointpos name="left_wrist_yaw_pos" joint="left_wrist_yaw_joint" />
+    <jointpos name="left_wrist_pitch_pos" joint="left_wrist_pitch_joint" />
+    <jointpos name="left_wrist_roll_pos" joint="left_wrist_roll_joint" />
+    <jointpos name="right_shoulder_pitch_pos" joint="right_shoulder_pitch_joint" />
+    <jointpos name="right_shoulder_roll_pos" joint="right_shoulder_roll_joint" />
+    <jointpos name="right_shoulder_yaw_pos" joint="right_shoulder_yaw_joint" />
+    <jointpos name="right_elbow_pos" joint="right_elbow_joint" />
+    <jointpos name="right_wrist_yaw_pos" joint="right_wrist_yaw_joint" />
+    <jointpos name="right_wrist_pitch_pos" joint="right_wrist_pitch_joint" />
+    <jointpos name="right_wrist_roll_pos" joint="right_wrist_roll_joint" />
+    <!-- <jointpos name="head_yaw_pos" joint="head_yaw_joint" />
+    <jointpos name="head_pitch_pos" joint="head_pitch_joint" /> -->
+
+    <jointvel name="left_hip_pitch_vel" joint="left_hip_pitch_joint" />
+    <jointvel name="left_hip_roll_vel" joint="left_hip_roll_joint" />
+    <jointvel name="left_hip_yaw_vel" joint="left_hip_yaw_joint" />
+    <jointvel name="left_knee_vel" joint="left_knee_joint" />
+    <jointvel name="left_ankle_pitch_vel" joint="left_ankle_pitch_joint" />
+    <jointvel name="left_ankle_roll_vel" joint="left_ankle_roll_joint" />
+    <jointvel name="right_hip_pitch_vel" joint="right_hip_pitch_joint" />
+    <jointvel name="right_hip_roll_vel" joint="right_hip_roll_joint" />
+    <jointvel name="right_hip_yaw_vel" joint="right_hip_yaw_joint" />
+    <jointvel name="right_knee_vel" joint="right_knee_joint" />
+    <jointvel name="right_ankle_pitch_vel" joint="right_ankle_pitch_joint" />
+    <jointvel name="right_ankle_roll_vel" joint="right_ankle_roll_joint" />
+    <jointvel name="waist_vel" joint="waist_joint" />
+    <jointvel name="left_shoulder_pitch_vel" joint="left_shoulder_pitch_joint" />
+    <jointvel name="left_shoulder_roll_vel" joint="left_shoulder_roll_joint" />
+    <jointvel name="left_shoulder_yaw_vel" joint="left_shoulder_yaw_joint" />
+    <jointvel name="left_elbow_vel" joint="left_elbow_joint" />
+    <jointvel name="left_wrist_yaw_vel" joint="left_wrist_yaw_joint" />
+    <jointvel name="left_wrist_pitch_vel" joint="left_wrist_pitch_joint" />
+    <jointvel name="left_wrist_roll_vel" joint="left_wrist_roll_joint" />
+    <jointvel name="right_shoulder_pitch_vel" joint="right_shoulder_pitch_joint" />
+    <jointvel name="right_shoulder_roll_vel" joint="right_shoulder_roll_joint" />
+    <jointvel name="right_shoulder_yaw_vel" joint="right_shoulder_yaw_joint" />
+    <jointvel name="right_elbow_vel" joint="right_elbow_joint" />
+    <jointvel name="right_wrist_yaw_vel" joint="right_wrist_yaw_joint" />
+    <jointvel name="right_wrist_pitch_vel" joint="right_wrist_pitch_joint" />
+    <jointvel name="right_wrist_roll_vel" joint="right_wrist_roll_joint" />
+    <!-- <jointvel name="head_yaw_vel" joint="head_yaw_joint" />
+    <jointvel name="head_pitch_vel" joint="head_pitch_joint" /> -->
+
+    <jointactuatorfrc name="left_hip_pitch_torque" joint="left_hip_pitch_joint" />
+    <jointactuatorfrc name="left_hip_roll_torque" joint="left_hip_roll_joint" />
+    <jointactuatorfrc name="left_hip_yaw_torque" joint="left_hip_yaw_joint" />
+    <jointactuatorfrc name="left_knee_torque" joint="left_knee_joint" />
+    <jointactuatorfrc name="left_ankle_pitch_torque" joint="left_ankle_pitch_joint" />
+    <jointactuatorfrc name="left_ankle_roll_torque" joint="left_ankle_roll_joint" />
+    <jointactuatorfrc name="right_hip_pitch_torque" joint="right_hip_pitch_joint" />
+    <jointactuatorfrc name="right_hip_roll_torque" joint="right_hip_roll_joint" />
+    <jointactuatorfrc name="right_hip_yaw_torque" joint="right_hip_yaw_joint" />
+    <jointactuatorfrc name="right_knee_torque" joint="right_knee_joint" />
+    <jointactuatorfrc name="right_ankle_pitch_torque" joint="right_ankle_pitch_joint" />
+    <jointactuatorfrc name="right_ankle_roll_torque" joint="right_ankle_roll_joint" />
+    <jointactuatorfrc name="waist_torque" joint="waist_joint" />
+    <jointactuatorfrc name="left_shoulder_pitch_torque" joint="left_shoulder_pitch_joint" />
+    <jointactuatorfrc name="left_shoulder_roll_torque" joint="left_shoulder_roll_joint" />
+    <jointactuatorfrc name="left_shoulder_yaw_torque" joint="left_shoulder_yaw_joint" />
+    <jointactuatorfrc name="left_elbow_torque" joint="left_elbow_joint" />
+    <jointactuatorfrc name="left_wrist_yaw_torque" joint="left_wrist_yaw_joint" />
+    <jointactuatorfrc name="left_wrist_pitch_torque" joint="left_wrist_pitch_joint" />
+    <jointactuatorfrc name="left_wrist_roll_torque" joint="left_wrist_roll_joint" />
+    <jointactuatorfrc name="right_shoulder_pitch_torque" joint="right_shoulder_pitch_joint" />
+    <jointactuatorfrc name="right_shoulder_roll_torque" joint="right_shoulder_roll_joint" />
+    <jointactuatorfrc name="right_shoulder_yaw_torque" joint="right_shoulder_yaw_joint" />
+    <jointactuatorfrc name="right_elbow_torque" joint="right_elbow_joint" />
+    <jointactuatorfrc name="right_wrist_yaw_torque" joint="right_wrist_yaw_joint" />
+    <jointactuatorfrc name="right_wrist_pitch_torque" joint="right_wrist_pitch_joint" />
+    <jointactuatorfrc name="right_wrist_roll_torque" joint="right_wrist_roll_joint" />
+    <!-- <jointactuatorfrc name="head_yaw_torque" joint="head_yaw_joint" />
+    <jointactuatorfrc name="head_pitch_torque" joint="head_pitch_joint" /> -->
+
+    <framequat name="imu_quat" objtype="site" objname="imu" />
+    <gyro name="imu_gyro" site="imu" />
+    <accelerometer name="imu_acc" site="imu" />
+
+    <framepos name="frame_pos" objtype="site" objname="imu" />
+    <framelinvel name="frame_vel" objtype="site" objname="imu" />
+  </sensor>
+
+<!-- <equality> -->
+  <!-- <weld body1="world" body2="pelvis_link" relpose="0 0 0.9 1 0 0 0"/> -->
+  <!-- for unit test -->
+  <!-- <weld body1="world" body2="pelvis_link" relpose="0 0 1.2 1 0 0 0"/> -->
+<!-- </equality> -->
+  <!-- <statistic center="0.5 0.5 1.2" extent="1.0"/>
+
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="-130" elevation="-20"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3"
+      markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
+  </asset> -->
+
+  <!-- <worldbody>
+    <light pos="0 0 1.5" dir="0 0 -1" directional="true"/>
+    <geom name="floor" size="0 0 0.05" type="plane" material="groundplane" friction="1.0 0.01 0.001"/>
+  </worldbody> -->
+  <statistic center="1.0 0.7 1.0" extent="0.8"/>
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.1 0.1 0.1" specular="0.9 0.9 0.9"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="-140" elevation="-20" offwidth="2080" offheight="1170"/>
+  </visual>
+  <asset>
+     <texture type="skybox" builtin="gradient" rgb1="1 1 1" rgb2="1 1 1" width="800" height="800"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="1 1 1" rgb2="1 1 1" markrgb="0 0 0"
+      width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0"/>
+    <texture type="skybox" builtin="gradient" rgb1=".4 .5 .6" rgb2="0 0 0" width="100" height="100"/>
+    <texture builtin="flat" height="1278" mark="cross" markrgb="1 1 1" name="texgeom" random="0.01" rgb1="0.8 0.6 0.4" rgb2="0.8 0.6 0.4" type="cube" width="127"/>
+    <texture name="texplane" builtin="checker" height="512" width="512" rgb1=".2 .3 .4" rgb2=".1 .15 .2" type="2d" />
+    <material name="MatPlane" reflectance="0.5" shininess="0.01" specular="0.1" texrepeat="1 1" texture="texplane" texuniform="true" />
+    <material name="geom" texture="texgeom" texuniform="true"/>
+  </asset>
+   <worldbody>
+   <!-- <camera name="front" pos="0 7 3" euler="-15 0 180" mode="fixed"/> -->
+    <geom name="floor" size="0 0 0.01" type="plane" material="groundplane" contype="1" conaffinity="0" priority="1"
+      friction="0.6" condim="3"/>
+
+        <light diffuse=".5 .5 .5" pos="-3 -3 5" dir="3 3 -5" castshadow="true"/>
+
+  </worldbody>
+
+</mujoco>
